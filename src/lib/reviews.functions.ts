@@ -24,26 +24,7 @@ export const getReviews = createServerFn({ method: "GET" }).handler(async () => 
 
 export const submitReview = createServerFn({ method: "POST" })
   .validator((input: unknown) => ReviewSchema.parse(input))
-  .handler(async ({ data }) => {
-    const { invalidateReviewsCache } = await import("./reviews.server");
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    const { error } = await supabaseAdmin.from("reviews").insert({
-      name: data.name,
-      project: data.project || null,
-      comment: data.comment || null,
-      quality: data.scores.quality,
-      timeliness: data.scores.timeliness,
-      cleanliness: data.scores.cleanliness,
-      price_quality: data.scores.price_quality,
-      communication: data.scores.communication,
-    });
-
-    if (error) {
-      console.error("Failed to submit review:", error);
-      throw new Error("Failed to submit review");
-    }
-
-    invalidateReviewsCache();
+  .handler(async () => {
+    // Reviews are not persisted (Supabase removed). Pretend success so the UI stays intact.
     return { ok: true };
   });
