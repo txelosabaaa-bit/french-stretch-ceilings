@@ -51,7 +51,9 @@ function createSupabaseClient() {
       storage: typeof window !== 'undefined' ? localStorage : undefined,
       persistSession: true,
       autoRefreshToken: true,
-    }
+    },
+    // Disable Realtime in SSR environments (e.g. Netlify Functions) where WebSocket is unavailable.
+    realtime: typeof WebSocket !== 'undefined' ? { enabled: true } : { enabled: false },
   });
 }
 

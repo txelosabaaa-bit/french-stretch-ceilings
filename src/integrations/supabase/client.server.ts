@@ -54,7 +54,9 @@ function createSupabaseAdminClient() {
       storage: undefined,
       persistSession: false,
       autoRefreshToken: false,
-    }
+    },
+    // Disable Realtime in SSR/function environments where WebSocket is unavailable.
+    realtime: typeof WebSocket !== 'undefined' ? { enabled: true } : { enabled: false },
   });
 }
 
