@@ -35,3 +35,8 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Build outputs
+.output/
+dist/
+.netlify/
