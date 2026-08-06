@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "ფრანგული გასაჭიმი ჭერი თბილისში — French Stretch Ceilings Tbilisi" },
       { name: "description", content: "ფრანგული გასაჭიმი ჭერი თბილისში. Premium French stretch ceilings in Tbilisi — gloss, matte, satin, photo print, starry sky. 15-year warranty." },
-      { name: "keywords", content: "ფრანგული გასაჭიმი ჭერი, გასაჭიმი ჭერი თბილისი, French stretch ceiling Tbilisi, stretch ceiling Georgia, gloss ceiling, matte ceiling, starry sky ceiling" },
+      { name: "keywords", content: "ფრანგული ჭერი, გასაჭიმი ჭერი, ჭერის გასაჭიმი, ფრანგული ჭერის მონტაჟი, გასაჭიმი ჭერის მონტაჟი, ფრანგული ჭერის გაკეთება, ჭერის მონტაჟი, ჭერის გაკეთება, ჭერის ხელოსანი, ფრანგული ჭერის ხელოსანი, ფრანგული ჭერის ფასი, გასაჭიმი ჭერის ფასი, ფრანგული ჭერი იაფად, ფრანგული ჭერის კალკულატორი, ჭერის შეკეთება, ფრანგული ჭერის შეკეთება, ფრანგული ჭერი გარანტიით, გასაჭიმი ჭერი თბილისი, French stretch ceiling Tbilisi, stretch ceiling Georgia" },
       { name: "author", content: MASTER_NAME_KA },
       { name: "geo.region", content: "GE" },
       { name: "geo.placename", content: "Tbilisi" },
@@ -147,6 +147,7 @@ const T = {
       sent: "გადამისამართდა WhatsApp-ზე ✓",
       hello: (n: string) => `გამარჯობა, მე ვარ ${n}.`,
     },
+    seoText: "გთავაზობთ ფრანგული ჭერის და გასაჭიმი ჭერის პროფესიონალურ მონტაჟს თბილისსა და შემოგარენში. ჩვენი გამოცდილი ჭერის ხელოსანი დაგეხმარებათ ჭერის გაკეთებაში — იქნება ეს ფრანგული ჭერის მონტაჟი, გასაჭიმი ჭერის მონტაჟი, ჭერის შეკეთება თუ ფრანგული ჭერის შეკეთება. ვმუშაობთ მატი, გლანცი, სატინი, ფოტობეჭდვისა და ვარსკვლავური ცის ტექნოლოგიებით. გაგიწევთ კონსულტაციას ფრანგული ჭერის ფასზე და გასაჭიმი ჭერის ფასზე, გაგიკეთებთ ინდივიდუალურ ფრანგული ჭერის კალკულატორს და შემოგთავაზებთ ფრანგულ ჭერს იაფად, გარანტიით 15 წელი. დაგვიკავშირდით ფრანგული ჭერის ხელოსანთან უფასო გაზომვისთვის.",
     footer: "გასაჭიმი ჭერი",
   },
   en: {
@@ -229,6 +230,7 @@ const T = {
       sent: "Redirected to WhatsApp ✓",
       hello: (n: string) => `Hello, I'm ${n}.`,
     },
+    seoText: "We offer professional French stretch ceiling installation in Tbilisi and surrounding areas. Our experienced ceiling specialist can help with any stretch ceiling project — matte, gloss, satin, photo print, or starry sky — including ceiling repair and French stretch ceiling repair. We provide transparent French stretch ceiling pricing, a personalized French stretch ceiling calculator, affordable options, and a 15-year warranty. Contact our French stretch ceiling specialist for a free consultation and measurement.",
     footer: "Stretch Ceilings",
   },
 } as const;
@@ -252,6 +254,7 @@ function Index() {
         <Reviews />
         <About />
         <Contact />
+        <SeoText />
         <Footer />
       </div>
     </LangContext.Provider>
@@ -713,6 +716,17 @@ function SectionTitle({ eyebrow, title, align = "center" }: { eyebrow: string; t
       <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</div>
       <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl">{title}</h2>
     </div>
+  );
+}
+
+function SeoText() {
+  const t = useT();
+  return (
+    <section className="border-t border-border/50 bg-secondary/20 py-12">
+      <div className="container-x max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
+        <p>{t.seoText}</p>
+      </div>
+    </section>
   );
 }
 
